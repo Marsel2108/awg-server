@@ -1,0 +1,29 @@
+# Шаблон нативного AmneziaWG-сервера (без панели).
+# Секреты заменить на свои: приватный ключ сервера и ключи пиров — ЗАМЕНИ_СЕКРЕТ.
+# Подходит для варианта «сервер без веб-панели»; в текущем деплое используется
+# amnezia-wg-easy (см. README).
+
+[Interface]
+PrivateKey = ЗАМЕНИ_СЕКРЕТ
+Address = 10.8.1.1/24
+ListenPort = 42877
+MTU = 1280
+# Обфускация AWG (те же значения на клиентах)
+Jc = 4
+Jmin = 40
+Jmax = 70
+S1 = 15
+S2 = 25
+H1 = 142366643
+H2 = 911741121
+H3 = 88332753
+H4 = 1544623117
+# NAT для клиентов
+PostUp = iptables -t nat -A POSTROUTING -o ens3 -s 10.8.1.0/24 -j MASQUERADE
+PostDown = iptables -t nat -D POSTROUTING -o ens3 -s 10.8.1.0/24 -j MASQUERADE
+
+# Пример клиента
+[Peer]
+PublicKey = ЗАМЕНИ_СЕКРЕТ
+PresharedKey = ЗАМЕНИ_СЕКРЕТ
+AllowedIPs = 10.8.1.2/32

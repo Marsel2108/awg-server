@@ -1,0 +1,3 @@
+*_secrets*
+*.key
+*.conf.local
